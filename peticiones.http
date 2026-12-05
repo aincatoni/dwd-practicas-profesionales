@@ -1,0 +1,101 @@
+### 1. Acceso sin credenciales -> 401 Unauthorized (JSON)
+GET http://localhost:8080/api/practicas
+
+### 2. Listar practicas como Estudiante (solo ve las suyas)
+GET http://localhost:8080/api/practicas
+Authorization: Basic estudiante1 Est12345!
+
+### 3. Crear practica como Estudiante (asigna su propio ID aunque se envie otro) -> 201 Created
+POST http://localhost:8080/api/practicas
+Authorization: Basic estudiante1 Est12345!
+Content-Type: application/json
+
+{
+  "fechaInicio": "2026-04-01",
+  "fechaTermino": "2026-06-30",
+  "descripcionActividades": "Desarrollo de modulos web con Spring Boot y Thymeleaf.",
+  "horasTotales": 360,
+  "estado": "REGISTRADA",
+  "estudianteId": 2,
+  "profesorId": 3,
+  "empresaId": 1,
+  "jefeDirectoId": 1
+}
+
+### 4. Estudiante intenta leer practica ajena -> 403 Forbidden
+GET http://localhost:8080/api/practicas/2
+Authorization: Basic estudiante1 Est12345!
+
+### 5. Estudiante intenta eliminar practica o consultar auditoria -> 403 Forbidden
+DELETE http://localhost:8080/api/practicas/1
+Authorization: Basic estudiante1 Est12345!
+
+###
+GET http://localhost:8080/api/auditoria
+Authorization: Basic estudiante1 Est12345!
+
+### 6. Listar todas las practicas como Profesor (con filtros opcionales)
+GET http://localhost:8080/api/practicas?estado=EN_CURSO
+Authorization: Basic profesor1 Prof12345!
+
+### 7. Crear practica como Profesor en nombre de estudiante2 -> 201 Created
+POST http://localhost:8080/api/practicas
+Authorization: Basic profesor1 Prof12345!
+Content-Type: application/json
+
+{
+  "fechaInicio": "2026-05-01",
+  "fechaTermino": "2026-07-31",
+  "descripcionActividades": "Administracion de servidores y automatizacion de despliegues.",
+  "horasTotales": 400,
+  "estado": "REGISTRADA",
+  "estudianteId": 2,
+  "profesorId": 3,
+  "empresaId": 2,
+  "jefeDirectoId": 2
+}
+
+### 8. Actualizar practica como Profesor -> 200 OK
+PUT http://localhost:8080/api/practicas/1
+Authorization: Basic profesor1 Prof12345!
+Content-Type: application/json
+
+{
+  "fechaInicio": "2026-01-05",
+  "fechaTermino": "2026-03-31",
+  "descripcionActividades": "Implementacion de microservicios REST y pruebas automatizadas JUnit.",
+  "horasTotales": 380,
+  "estado": "FINALIZADA",
+  "estudianteId": 1,
+  "profesorId": 3,
+  "empresaId": 1,
+  "jefeDirectoId": 1
+}
+
+### 9. Consultar bitacora de auditoria en tiempo real (Profesor) -> 200 OK
+GET http://localhost:8080/api/auditoria?entidad=PracticaProfesional
+Authorization: Basic profesor1 Prof12345!
+
+### 10. Error de validacion (fechas invertidas y horas invalidas) -> 400 Bad Request
+POST http://localhost:8080/api/practicas
+Authorization: Basic profesor1 Prof12345!
+Content-Type: application/json
+
+{
+  "fechaInicio": "2026-06-01",
+  "fechaTermino": "2026-05-01",
+  "descripcionActividades": "Corta",
+  "horasTotales": 0,
+  "estudianteId": 1,
+  "profesorId": 3,
+  "empresaId": 1,
+  "jefeDirectoId": 1
+}
+
+### 11. Recurso inexistente -> 404 Not Found
+GET http://localhost:8080/api/practicas/99999
+Authorization: Basic profesor1 Prof12345!
+
+### 12. Conflicto al borrar empresa con practicas asociadas -> 409 Conflict
+DELETE http://localhost:8080/api/empresas/1
+Authorization: Basic profesor1 Prof12345!
