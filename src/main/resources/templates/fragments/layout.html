@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' | Prácticas Profesionales'">Prácticas Profesionales</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<header class="topbar" th:fragment="cabecera">
+    <a href="#contenido" class="skip-link visually-hidden">Saltar al contenido principal</a>
+    <div class="shell nav">
+        <a class="brand" th:href="@{/practicas}">
+            <span class="brand-icon" aria-hidden="true">PP</span>
+            <span>Prácticas IPSS</span>
+        </a>
+        <nav class="nav-links" aria-label="Navegación principal" sec:authorize="isAuthenticated()">
+            <a th:href="@{/practicas}">Prácticas</a>
+            <a th:href="@{/empresas}">Empresas</a>
+            <a th:href="@{/jefes-directos}">Jefes Directos</a>
+            <a th:href="@{/auditoria}" sec:authorize="hasRole('PROFESOR')">Auditoría</a>
+        </nav>
+        <div class="user-bar" sec:authorize="isAuthenticated()">
+            <span class="user-pill">
+                <span th:text="${#authentication.principal.nombreCompleto}">Usuario</span>
+                (<span th:text="${#authentication.principal.rol}">ROL</span>)
+            </span>
+            <form class="logout-form" th:action="@{/logout}" method="post">
+                <button type="submit" class="btn-logout">Cerrar sesión</button>
+            </form>
+        </div>
+    </div>
+</header>
+
+<footer class="shell footer" th:fragment="pie">
+    <span>Sistema de Gestión de Prácticas Profesionales — IPSS</span>
+    <span>Control por perfiles, validación de dominio y auditoría en tiempo real</span>
+</footer>
+</body>
+</html>

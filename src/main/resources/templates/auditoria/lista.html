@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Auditoría en Tiempo Real')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: cabecera}"></header>
+
+<main id="contenido" class="shell main">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">Seguridad y Trazabilidad · Solo Profesor</p>
+            <h1>Bitácora de Auditoría en Tiempo Real</h1>
+            <p class="subtitle">Registro cronológico e inmutable de operaciones CREAR, ACTUALIZAR y ELIMINAR.</p>
+        </div>
+    </div>
+
+    <section class="panel filter-panel">
+        <search>
+            <form th:action="@{/auditoria}" method="get" class="filter-grid">
+                <div class="field">
+                    <label for="entidad">Entidad</label>
+                    <input type="text" id="entidad" name="entidad" th:value="${filtroEntidad}"
+                           placeholder="Ej: PracticaProfesional">
+                </div>
+                <div class="field">
+                    <label for="accion">Acción</label>
+                    <select id="accion" name="accion">
+                        <option value="">Todas las acciones</option>
+                        <option th:each="acc : ${acciones}" th:value="${acc}" th:text="${acc}"
+                                th:selected="${filtroAccion != null and filtroAccion == acc}"></option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 0.65rem;">
+                    <button type="submit" class="button primary">Filtrar</button>
+                    <a class="button secondary" th:href="@{/auditoria}">Limpiar</a>
+                </div>
+            </form>
+        </search>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <h2 id="tabla-auditoria-titulo">Eventos registrados</h2>
+            <span class="count" th:text="${#lists.size(eventos)} + ' eventos'">0 eventos</span>
+        </div>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tabla-auditoria-titulo">
+            <table>
+                <thead>
+                <tr>
+                    <th scope="col">Fecha / Hora</th>
+                    <th scope="col">Acción</th>
+                    <th scope="col">Entidad / ID</th>
+                    <th scope="col">Responsable</th>
+                    <th scope="col">Detalle Anterior</th>
+                    <th scope="col">Detalle Nuevo</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="ev : ${eventos}">
+                    <td data-label="Fecha / Hora" th:text="${ev.fechaHora}">Fecha</td>
+                    <td data-label="Acción"><strong th:text="${ev.accion}">CREAR</strong></td>
+                    <td data-label="Entidad / ID" th:text="${ev.entidad} + ' #' + ${ev.entidadId}">Entidad #1</td>
+                    <td data-label="Responsable">
+                        <span th:text="${ev.usuarioResponsable}">usuario</span>
+                        <span class="cell-detail" th:text="${ev.rolResponsable}">ROL</span>
+                    </td>
+                    <td data-label="Detalle Anterior" th:text="${ev.detalleAnterior != null ? ev.detalleAnterior : '—'}">—</td>
+                    <td data-label="Detalle Nuevo" th:text="${ev.detalleNuevo != null ? ev.detalleNuevo : '—'}">—</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

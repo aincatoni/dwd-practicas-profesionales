@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Empresas Receptoras')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: cabecera}"></header>
+
+<main id="contenido" class="shell main">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">Catálogo</p>
+            <h1>Empresas Receptoras</h1>
+            <p class="subtitle">Organizaciones disponibles para convenios de prácticas profesionales.</p>
+        </div>
+        <a class="button primary" sec:authorize="hasRole('PROFESOR')" th:href="@{/empresas/nueva}">+ Nueva empresa</a>
+    </div>
+
+    <div class="notice success" role="status" th:if="${mensaje}" th:text="${mensaje}"></div>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <h2 id="tabla-empresas-titulo">Empresas registradas</h2>
+            <span class="count" th:text="${#lists.size(empresas)} + ' empresas'">0 empresas</span>
+        </div>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tabla-empresas-titulo">
+            <table>
+                <thead>
+                <tr>
+                    <th scope="col">RUT</th>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Rubro</th>
+                    <th scope="col">Dirección</th>
+                    <th scope="col">Contacto</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="e : ${empresas}">
+                    <td data-label="RUT" th:text="${e.rutEmpresa}">RUT</td>
+                    <td data-label="Nombre"><strong th:text="${e.nombre}">Empresa</strong></td>
+                    <td data-label="Rubro" th:text="${e.rubro}">Rubro</td>
+                    <td data-label="Dirección" th:text="${e.direccion}">Dirección</td>
+                    <td data-label="Contacto">
+                        <span th:text="${e.emailContacto}">email</span>
+                        <span class="cell-detail" th:text="${e.telefono}">tel</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

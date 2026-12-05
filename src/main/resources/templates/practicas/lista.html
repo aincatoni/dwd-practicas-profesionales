@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Prácticas Profesionales')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: cabecera}"></header>
+
+<main id="contenido" class="shell main">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">Gestión Académica</p>
+            <h1>Prácticas Profesionales</h1>
+            <p class="subtitle" th:if="${esProfesor}">
+                Vista de supervisión: administra todas las prácticas registradas por los estudiantes.
+            </p>
+            <p class="subtitle" th:unless="${esProfesor}">
+                Consulta el estado de tus prácticas profesionales o registra una nueva solicitud.
+            </p>
+        </div>
+        <a class="button primary" th:href="@{/practicas/nueva}">+ Registrar práctica</a>
+    </div>
+
+    <div class="notice success" role="status" th:if="${mensaje}" th:text="${mensaje}"></div>
+    <div class="notice error" role="alert" th:if="${error}" th:text="${error}"></div>
+
+    <section class="panel filter-panel" sec:authorize="hasRole('PROFESOR')">
+        <h2 style="margin-bottom: 1rem;">Filtrar prácticas</h2>
+        <search>
+            <form th:action="@{/practicas}" method="get" class="filter-grid">
+                <div class="field">
+                    <label for="filtro-estudiante">Estudiante</label>
+                    <select id="filtro-estudiante" name="estudianteId">
+                        <option value="">Todos los estudiantes</option>
+                        <option th:each="est : ${estudiantes}"
+                                th:value="${est.id}"
+                                th:text="${est.nombreCompleto}"
+                                th:selected="${filtroEstudianteId != null and filtroEstudianteId == est.id}">
+                        </option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="filtro-empresa">Empresa</label>
+                    <select id="filtro-empresa" name="empresaId">
+                        <option value="">Todas las empresas</option>
+                        <option th:each="emp : ${empresas}"
+                                th:value="${emp.id}"
+                                th:text="${emp.nombre}"
+                                th:selected="${filtroEmpresaId != null and filtroEmpresaId == emp.id}">
+                        </option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="filtro-estado">Estado</label>
+                    <select id="filtro-estado" name="estado">
+                        <option value="">Todos los estados</option>
+                        <option th:each="est : ${estados}"
+                                th:value="${est}"
+                                th:text="${est}"
+                                th:selected="${filtroEstado != null and filtroEstado == est}">
+                        </option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 0.65rem;">
+                    <button type="submit" class="button primary">Aplicar filtros</button>
+                    <a class="button secondary" th:href="@{/practicas}">Limpiar</a>
+                </div>
+            </form>
+        </search>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <h2 id="tabla-practicas-titulo">Listado de prácticas</h2>
+            <span class="count" th:text="${#lists.size(practicas)} + ' registros'">0 registros</span>
+        </div>
+
+        <div class="empty" th:if="${#lists.isEmpty(practicas)}">
+            <p class="subtitle">No hay prácticas registradas con los criterios seleccionados.</p>
+            <div style="margin-top: 1rem;">
+                <a class="button primary" th:href="@{/practicas/nueva}">Registrar primera práctica</a>
+            </div>
+        </div>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tabla-practicas-titulo"
+             th:unless="${#lists.isEmpty(practicas)}">
+            <table>
+                <thead>
+                <tr>
+                    <th scope="col">Estudiante</th>
+                    <th scope="col">Empresa / Jefe Directo</th>
+                    <th scope="col">Período y Horas</th>
+                    <th scope="col">Profesor Supervisor</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col">Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="p : ${practicas}">
+                    <td data-label="Estudiante">
+                        <strong th:text="${p.estudianteNombre}">Nombre Estudiante</strong>
+                        <span class="cell-detail" th:text="${p.estudianteRut} + ' · ' + ${p.estudianteCarrera}">RUT · Carrera</span>
+                    </td>
+                    <td data-label="Empresa / Jefe Directo">
+                        <span th:text="${p.empresaNombre}">Empresa</span>
+                        <span class="cell-detail" th:text="'Jefe: ' + ${p.jefeDirectoNombre}">Jefe Directo</span>
+                    </td>
+                    <td data-label="Período y Horas">
+                        <span th:text="${p.fechaInicio} + ' al ' + ${p.fechaTermino}">Fechas</span>
+                        <span class="cell-detail" th:text="${p.horasTotales} + ' horas totales'">360 horas</span>
+                    </td>
+                    <td data-label="Profesor Supervisor" th:text="${p.profesorNombre}">Profesor</td>
+                    <td data-label="Estado">
+                        <span class="badge"
+                              th:classappend="' badge-' + ${#strings.toLowerCase(p.estado.name())}"
+                              th:text="${p.estado}">REGISTRADA</span>
+                    </td>
+                    <td data-label="Acciones">
+                        <div class="actions">
+                            <a class="text-link" th:href="@{/practicas/{id}(id=${p.id})}">Ver</a>
+                            <a class="text-link"
+                               sec:authorize="hasRole('PROFESOR')"
+                               th:href="@{/practicas/{id}/editar(id=${p.id})}">Editar</a>
+                            <a class="text-link danger-link"
+                               sec:authorize="hasRole('PROFESOR')"
+                               th:href="@{/practicas/{id}/eliminar(id=${p.id})}">Eliminar</a>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

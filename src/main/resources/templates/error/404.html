@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Recurso no encontrado (404)')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: cabecera}"></header>
+
+<main id="contenido" class="shell main">
+    <section class="panel confirmation narrow-shell">
+        <p class="eyebrow">HTTP 404 · No Encontrado</p>
+        <h1>El registro solicitado no existe</h1>
+        <p th:text="${mensajeError != null ? mensajeError : 'No pudimos encontrar la práctica o recurso solicitado.'}">
+            No pudimos encontrar el recurso solicitado.
+        </p>
+        <div class="form-actions">
+            <a class="button primary" th:href="@{/practicas}">Volver al listado</a>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

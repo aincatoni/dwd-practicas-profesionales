@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Nuevo Jefe Directo')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: cabecera}"></header>
+
+<main id="contenido" class="shell main">
+    <div class="form-shell">
+        <a class="back-link" th:href="@{/jefes-directos}">← Volver al listado de jefes directos</a>
+
+        <div class="page-heading">
+            <div>
+                <p class="eyebrow">Catálogo · Solo Profesor</p>
+                <h1>Registrar Jefe Directo</h1>
+            </div>
+        </div>
+
+        <section class="panel form-panel">
+            <form th:action="@{/jefes-directos}" th:object="${jefeForm}" method="post" novalidate>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="nombreCompleto">Nombre completo</label>
+                        <input type="text" id="nombreCompleto" autocomplete="name" th:field="*{nombreCompleto}"
+                               th:classappend="${#fields.hasErrors('nombreCompleto')} ? 'invalid'"
+                               th:attr="aria-invalid=${#fields.hasErrors('nombreCompleto') ? 'true' : null},
+                                        aria-describedby=${#fields.hasErrors('nombreCompleto') ? 'err-nombre' : null}"
+                               required>
+                        <p id="err-nombre" class="field-error" th:if="${#fields.hasErrors('nombreCompleto')}"
+                           th:errors="*{nombreCompleto}"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="cargo">Cargo</label>
+                        <input type="text" id="cargo" th:field="*{cargo}"
+                               th:classappend="${#fields.hasErrors('cargo')} ? 'invalid'"
+                               th:attr="aria-invalid=${#fields.hasErrors('cargo') ? 'true' : null},
+                                        aria-describedby=${#fields.hasErrors('cargo') ? 'err-cargo' : null}"
+                               required>
+                        <p id="err-cargo" class="field-error" th:if="${#fields.hasErrors('cargo')}"
+                           th:errors="*{cargo}"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono" autocomplete="tel" th:field="*{telefono}"
+                               th:classappend="${#fields.hasErrors('telefono')} ? 'invalid'"
+                               th:attr="aria-invalid=${#fields.hasErrors('telefono') ? 'true' : null},
+                                        aria-describedby=${#fields.hasErrors('telefono') ? 'err-telefono' : null}"
+                               required>
+                        <p id="err-telefono" class="field-error" th:if="${#fields.hasErrors('telefono')}"
+                           th:errors="*{telefono}"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" autocomplete="email" th:field="*{email}"
+                               th:classappend="${#fields.hasErrors('email')} ? 'invalid'"
+                               th:attr="aria-invalid=${#fields.hasErrors('email') ? 'true' : null},
+                                        aria-describedby=${#fields.hasErrors('email') ? 'err-email' : null}"
+                               required>
+                        <p id="err-email" class="field-error" th:if="${#fields.hasErrors('email')}"
+                           th:errors="*{email}"></p>
+                    </div>
+
+                    <div class="field full">
+                        <label for="empresaId">Empresa asociada</label>
+                        <select id="empresaId" th:field="*{empresaId}"
+                                th:classappend="${#fields.hasErrors('empresaId')} ? 'invalid'"
+                                th:attr="aria-invalid=${#fields.hasErrors('empresaId') ? 'true' : null},
+                                         aria-describedby=${#fields.hasErrors('empresaId') ? 'err-empresaId' : null}"
+                                required>
+                            <option value="">Seleccione una empresa...</option>
+                            <option th:each="emp : ${empresas}" th:value="${emp.id}" th:text="${emp.nombre}"></option>
+                        </select>
+                        <p id="err-empresaId" class="field-error" th:if="${#fields.hasErrors('empresaId')}"
+                           th:errors="*{empresaId}"></p>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="button primary">Guardar jefe directo</button>
+                    <a class="button secondary" th:href="@{/jefes-directos}">Cancelar</a>
+                </div>
+            </form>
+        </section>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

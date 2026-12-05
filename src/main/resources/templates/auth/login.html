@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Iniciar sesión')}"></head>
+<body>
+<header class="topbar">
+    <div class="shell nav">
+        <span class="brand">
+            <span class="brand-icon" aria-hidden="true">PP</span>
+            <span>Prácticas IPSS</span>
+        </span>
+    </div>
+</header>
+
+<main id="contenido" class="shell main">
+    <div class="login-shell">
+        <div class="page-heading">
+            <div>
+                <p class="eyebrow">Acceso al Sistema</p>
+                <h1>Iniciar sesión</h1>
+                <p class="subtitle">Ingresa con tu cuenta de estudiante o profesor supervisor.</p>
+            </div>
+        </div>
+
+        <div class="notice error" role="alert" th:if="${param.error}">
+            Usuario o contraseña incorrectos. Verifica tus credenciales e intenta nuevamente.
+        </div>
+        <div class="notice success" role="status" th:if="${param.logout}">
+            Sesión cerrada correctamente.
+        </div>
+
+        <section class="panel form-panel">
+            <form th:action="@{/login}" method="post" aria-labelledby="titulo-login">
+                <h2 id="titulo-login" class="visually-hidden">Formulario de inicio de sesión</h2>
+                <div class="field" style="margin-bottom: 1rem;">
+                    <label for="username">Nombre de usuario</label>
+                    <input type="text"
+                           id="username"
+                           name="username"
+                           autocomplete="username"
+                           autocorrect="off"
+                           autocapitalize="none"
+                           spellcheck="false"
+                           required
+                           autofocus>
+                </div>
+
+                <div class="field" style="margin-bottom: 1.5rem;">
+                    <label for="password">Contraseña</label>
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           autocomplete="current-password"
+                           required>
+                </div>
+
+                <button type="submit" class="button primary" style="width: 100%;">Ingresar</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h2>Usuarios de demostración</h2>
+            </div>
+            <div class="table-wrap" tabindex="0" role="region" aria-labelledby="demo-users-caption">
+                <table>
+                    <caption id="demo-users-caption" class="sr-caption">Credenciales cargadas por defecto para pruebas</caption>
+                    <thead>
+                    <tr>
+                        <th scope="col">Perfil</th>
+                        <th scope="col">Usuario</th>
+                        <th scope="col">Contraseña</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td data-label="Perfil">Estudiante 1</td>
+                        <td data-label="Usuario"><code>estudiante1</code></td>
+                        <td data-label="Contraseña"><code>Est12345!</code></td>
+                    </tr>
+                    <tr>
+                        <td data-label="Perfil">Estudiante 2</td>
+                        <td data-label="Usuario"><code>estudiante2</code></td>
+                        <td data-label="Contraseña"><code>Est12345!</code></td>
+                    </tr>
+                    <tr>
+                        <td data-label="Perfil">Profesor Supervisor</td>
+                        <td data-label="Usuario"><code>profesor1</code></td>
+                        <td data-label="Contraseña"><code>Prof12345!</code></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

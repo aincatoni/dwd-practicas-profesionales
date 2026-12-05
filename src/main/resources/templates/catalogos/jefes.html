@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Jefes Directos')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: cabecera}"></header>
+
+<main id="contenido" class="shell main">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">Catálogo</p>
+            <h1>Jefes Directos</h1>
+            <p class="subtitle">Supervisores asignados en las empresas receptoras.</p>
+        </div>
+        <a class="button primary" sec:authorize="hasRole('PROFESOR')" th:href="@{/jefes-directos/nuevo}">+ Nuevo jefe directo</a>
+    </div>
+
+    <div class="notice success" role="status" th:if="${mensaje}" th:text="${mensaje}"></div>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <h2 id="tabla-jefes-titulo">Jefes directos registrados</h2>
+            <span class="count" th:text="${#lists.size(jefes)} + ' registros'">0 registros</span>
+        </div>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tabla-jefes-titulo">
+            <table>
+                <thead>
+                <tr>
+                    <th scope="col">Nombre completo</th>
+                    <th scope="col">Cargo</th>
+                    <th scope="col">Empresa</th>
+                    <th scope="col">Contacto</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="j : ${jefes}">
+                    <td data-label="Nombre completo"><strong th:text="${j.nombreCompleto}">Nombre</strong></td>
+                    <td data-label="Cargo" th:text="${j.cargo}">Cargo</td>
+                    <td data-label="Empresa" th:text="${j.empresaNombre}">Empresa</td>
+                    <td data-label="Contacto">
+                        <span th:text="${j.email}">email</span>
+                        <span class="cell-detail" th:text="${j.telefono}">tel</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

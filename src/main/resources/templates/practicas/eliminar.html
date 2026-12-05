@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Confirmar eliminación')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: cabecera}"></header>
+
+<main id="contenido" class="shell main">
+    <div class="narrow-shell">
+        <a class="back-link" th:href="@{/practicas}">← Volver al listado</a>
+
+        <section class="panel confirmation">
+            <p class="eyebrow">Confirmación Requerida</p>
+            <h1>¿Eliminar esta práctica profesional?</h1>
+            <p class="subtitle">Esta acción eliminará el registro y dejará constancia en la bitácora de auditoría.</p>
+
+            <div class="summary-box">
+                <strong th:text="${practica.estudianteNombre}">Estudiante</strong>
+                <p th:text="${practica.empresaNombre} + ' · ' + ${practica.fechaInicio} + ' al ' + ${practica.fechaTermino} + ' (' + ${practica.horasTotales} + ' hrs)'">
+                    Resumen
+                </p>
+            </div>
+
+            <form th:action="@{/practicas/{id}/eliminar(id=${practica.id})}" method="post">
+                <div class="form-actions">
+                    <button type="submit" class="button danger">Sí, eliminar definitivamente</button>
+                    <a class="button secondary" th:href="@{/practicas}">Cancelar</a>
+                </div>
+            </form>
+        </section>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>
