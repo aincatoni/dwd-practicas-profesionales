@@ -264,7 +264,7 @@ src/main/java/cl/ipss/practicas/
 
 ## Pruebas (TDD, HTTP Client y Postman / Bruno)
 
-- **HTTP Client en IntelliJ IDEA / VS Code:** ejecutar los 18 escenarios secuenciales incluidos en [`peticiones.http`](peticiones.http).
+- **HTTP Client en IntelliJ IDEA / VS Code:** ejecutar los 21 escenarios secuenciales (`API-01` a `API-21`) incluidos en [`peticiones.http`](peticiones.http).
 - **Postman o Bruno:** importar la colección [`postman/practicas-api.postman_collection.json`](postman/practicas-api.postman_collection.json) (21 casos agrupados en 4 carpetas con Basic Auth ya configurado y variable `baseUrl = http://localhost:8080`).
 
 ### Matriz de Trazabilidad (Requisitos ↔ Pruebas)
@@ -317,47 +317,50 @@ Todas las capturas de configuración, base de datos, pruebas automatizadas y eje
 | Tabla `practicas_profesionales` | ![Select practicas profesionales](docs/evidencias/pruebas/db/select_from_practica_profesional.png) |
 | Consulta de detalle y bitácora | ![Select detalle y auditoría](docs/evidencias/pruebas/db/select_with_details.png) |
 
-### Pruebas API REST (`peticiones.http`)
+### Pruebas API REST (`peticiones.http` / `API-01` a `API-21`)
 
-#### Autenticación y Perfil Estudiante (`estudiante1`)
-
-| Caso | Evidencia |
-|---|---|
-| 01. Acceso a `/api/practicas` sin credenciales (`401 Unauthorized` JSON) | ![01 401 practicas](docs/evidencias/pruebas/api_rest/pruebas_rutas_web_01_request_gest_401.png) |
-| 02. Listar prácticas como Estudiante (`200 OK`, solo propias) | ![02 Listar practicas estudiante](docs/evidencias/pruebas/api_rest/pruebas_rutas_web_02_get_listar_practicas.png) |
-| 03. Crear práctica como Estudiante ignorando `estudianteId` ajeno (`201 Created`) | ![03 Crear practica estudiante](docs/evidencias/pruebas/api_rest/pruebas_rutas_web_03_crear_practica_como_estudiante.png) |
-| 04. Estudiante intenta leer práctica ajena (`403 Forbidden`) | ![04 Leer practica ajena 403](docs/evidencias/pruebas/api_rest/pruebas_rutas_web_04_leer_practica_estudiantes.png) |
-| 05. Estudiante intenta eliminar práctica (`403 Forbidden`) | ![05 Eliminar practica estudiante 403](docs/evidencias/pruebas/api_rest/pruebas_rutas_web_05_eliminar_practica_estudiante.png) |
-| 15. Estudiante intenta crear empresa (`403 Forbidden`) | ![15 Estudiante crear empresa 403](docs/evidencias/pruebas/api_rest/pruebas_rutas_web_15_estudiante_intenta_crear_empresa.png) |
-| 18. Acceso a `/api/auditoria` sin credenciales (`401 Unauthorized` JSON) | ![18 Auditoria sin credenciales 401](docs/evidencias/pruebas/api_rest/pruebas_rutas_web_18_acceso_a_auditoria_sin_credenciales.png) |
-
-#### Perfil Profesor y Auditoría (`profesor1`)
+#### 1. Autenticación (`401 Unauthorized`)
 
 | Caso | Evidencia |
 |---|---|
-| 06. Listar todas las prácticas como Profesor con filtros (`200 OK`) | ![06 Listar practicas profesor](docs/evidencias/pruebas/api_rest/pruebas_rutas_web_06_listar_todas_las_practicas_como_profesor.png) |
-| 07. Crear práctica como Profesor en nombre de `estudiante2` (`201 Created`) | ![07 Crear practica profesor](docs/evidencias/pruebas/api_rest/pruebas_rutas_web_07_crear_practicas_como_profesor.png) |
-| 08. Actualizar práctica existente como Profesor (`200 OK`) | ![08 Actualizar practica profesor](docs/evidencias/pruebas/api_rest/pruebas_rutas_web_08_actualizar_practicas_como_profesor.png) |
-| 09. Consultar bitácora de auditoría en tiempo real (`GET /api/auditoria`, `200 OK`) | ![09 Auditoria tiempo real](docs/evidencias/pruebas/api_rest/pruebas_rutas_web_09_consultar_bitacora_de_auditoria_en_tiempo_real_como_profesor.png) |
-| 13. Eliminar práctica como Profesor (`204 No Content`) | ![13 Eliminar practica profesor](docs/evidencias/pruebas/api_rest/pruebas_rutas_web_13_eliminar_practica_como_profesor.png) |
+| `API-01`. Listar prácticas sin credenciales (`GET /api/practicas`, `401 Unauthorized` JSON) | ![API-01 401 practicas](docs/evidencias/pruebas/api_rest/api_01_practicas_sin_credenciales_401.png) |
+| `API-02`. Consultar auditoría sin credenciales (`GET /api/auditoria`, `401 Unauthorized` JSON) | ![API-02 401 auditoria](docs/evidencias/pruebas/api_rest/api_02_auditoria_sin_credenciales_401.png) |
 
-#### Validaciones y Casos de Error (`400` / `404` / `409`)
+#### 2. Perfil Estudiante (`estudiante1`)
 
 | Caso | Evidencia |
 |---|---|
-| 10. Error de validación: fechas invertidas, horas `0` y descripción corta (`400 Bad Request`) | ![10 Validacion fechas invertidas](docs/evidencias/pruebas/api_rest/pruebas_rutas_web_10_error_de_validacion_fechas_invertidas.png) |
-| 11. Recurso inexistente (`GET /api/practicas/99999`, `404 Not Found`) | ![11 Recurso inexistente 404](docs/evidencias/pruebas/api_rest/pruebas_rutas_web_11_recursos_inexistentes.png) |
-| 12. Conflicto al eliminar empresa con prácticas asociadas (`409 Conflict`) | ![12 Conflicto eliminar empresa 409](docs/evidencias/pruebas/api_rest/pruebas_rutas_web_12_conflicto_al_borrar_empresa_con_practica_asociada.png) |
-| 14. Regla de negocio: jefe directo no pertenece a la empresa (`400 Bad Request`) | ![14 Jefe no pertenece a empresa](docs/evidencias/pruebas/api_rest/pruebas_rutas_web_14_jefe_no_pertenece_a_la_empresa.png) |
-| 16. RUT chileno inválido al crear empresa (`400 Bad Request`) | ![16 RUT invalido 400](docs/evidencias/pruebas/api_rest/pruebas_rutas_web_16_rut_chileno_invalido_al_crear_empresa.png) |
-| 17. Conflicto al crear empresa con RUT duplicado (`409 Conflict`) | ![17 RUT duplicado 409](docs/evidencias/pruebas/api_rest/pruebas_rutas_web_17_conflicto_al_crear_empresa_con_rut_duplicado.png) |
+| `API-03`. Listar prácticas propias (`GET /api/practicas`, `200 OK`) | ![API-03 Listar practicas estudiante](docs/evidencias/pruebas/api_rest/api_03_estudiante_listar_practicas_200.png) |
+| `API-04`. Crear práctica propia ignorando `estudianteId` ajeno (`POST /api/practicas`, `201 Created`) | ![API-04 Crear practica estudiante](docs/evidencias/pruebas/api_rest/api_04_estudiante_crear_practica_201.png) |
+| `API-05`. Leer práctica ajena como estudiante (`GET /api/practicas/2`, `403 Forbidden`) | ![API-05 Leer practica ajena 403](docs/evidencias/pruebas/api_rest/api_05_estudiante_leer_practica_ajena_403.png) |
+| `API-06`. Actualizar práctica como estudiante (`PUT /api/practicas/1`, `403 Forbidden`) | ![API-06 Actualizar practica estudiante 403](docs/evidencias/pruebas/api_rest/api_06_estudiante_actualizar_practica_403.png) |
+| `API-07`. Eliminar práctica como estudiante (`DELETE /api/practicas/1`, `403 Forbidden`) | ![API-07 Eliminar practica estudiante 403](docs/evidencias/pruebas/api_rest/api_07_estudiante_eliminar_practica_403.png) |
+| `API-08`. Consultar auditoría como estudiante (`GET /api/auditoria`, `403 Forbidden`) | ![API-08 Auditoria estudiante 403](docs/evidencias/pruebas/api_rest/api_08_estudiante_consultar_auditoria_403.png) |
+| `API-09`. Crear empresa como estudiante (`POST /api/empresas`, `403 Forbidden`) | ![API-09 Crear empresa estudiante 403](docs/evidencias/pruebas/api_rest/api_09_estudiante_crear_empresa_403.png) |
 
-### Pruebas Vistas Web (`http://localhost:8080`)
+#### 3. Perfil Profesor y Auditoría (`profesor1`)
 
 | Caso | Evidencia |
 |---|---|
-| Diálogo HTTP Basic en navegador al acceder directamente a ruta `/api/**` (paso previo) | ![Diálogo HTTP Basic 01](docs/evidencias/pruebas/vistas_web/coneccion_panel_admin.png) |
-| Diálogo HTTP Basic en navegador con credenciales de `estudiante1` | ![Diálogo HTTP Basic 02](docs/evidencias/pruebas/vistas_web/coneccion_panel_admin_01.png) |
+| `API-10`. Listar todas las prácticas sin filtros (`GET /api/practicas`, `200 OK`) | ![API-10 Listar todas las practicas profesor 200](docs/evidencias/pruebas/api_rest/api_10_profesor_listar_todas_practicas_200.png) |
+| `API-11`. Listar prácticas con filtro (`GET /api/practicas?estado=EN_CURSO`, `200 OK`) | ![API-11 Listar practicas con filtros](docs/evidencias/pruebas/api_rest/api_11_profesor_listar_con_filtros_200.png) |
+| `API-12`. Crear práctica para `estudiante2` (`POST /api/practicas`, `201 Created`) | ![API-12 Crear practica profesor](docs/evidencias/pruebas/api_rest/api_12_profesor_crear_practica_201.png) |
+| `API-13`. Actualizar práctica existente (`PUT /api/practicas/1`, `200 OK`) | ![API-13 Actualizar practica profesor](docs/evidencias/pruebas/api_rest/api_13_profesor_actualizar_practica_200.png) |
+| `API-14`. Eliminar práctica como profesor (`DELETE /api/practicas/{id}`, `204 No Content`) | ![API-14 Eliminar practica profesor](docs/evidencias/pruebas/api_rest/api_14_profesor_eliminar_practica_204.png) |
+| `API-15`. Consultar bitácora de auditoría en tiempo real (`GET /api/auditoria`, `200 OK`) | ![API-15 Auditoria tiempo real](docs/evidencias/pruebas/api_rest/api_15_profesor_consultar_auditoria_200.png) |
+
+#### 4. Validaciones y Casos de Error (`400` / `404` / `409`)
+
+| Caso | Evidencia |
+|---|---|
+| `API-16`. Error de validación: fechas invertidas, horas `0` y descripción corta (`400 Bad Request`) | ![API-16 Validacion fechas horas 400](docs/evidencias/pruebas/api_rest/api_16_validacion_fechas_horas_400.png) |
+| `API-17`. Regla de negocio: jefe directo no pertenece a la empresa (`400 Bad Request`) | ![API-17 Regla negocio empresa jefe 400](docs/evidencias/pruebas/api_rest/api_17_regla_negocio_empresa_jefe_400.png) |
+| `API-18`. RUT chileno inválido al crear empresa (`400 Bad Request`) | ![API-18 RUT invalido 400](docs/evidencias/pruebas/api_rest/api_18_validacion_rut_invalido_400.png) |
+| `API-19`. Recurso inexistente (`GET /api/practicas/99999`, `404 Not Found`) | ![API-19 Recurso inexistente 404](docs/evidencias/pruebas/api_rest/api_19_recurso_inexistente_404.png) |
+| `API-20`. Conflicto al eliminar empresa con prácticas asociadas (`409 Conflict`) | ![API-20 Conflicto eliminar empresa 409](docs/evidencias/pruebas/api_rest/api_20_conflicto_eliminar_empresa_409.png) |
+| `API-21`. Conflicto al crear empresa con RUT duplicado (`409 Conflict`) | ![API-21 Conflicto RUT duplicado 409](docs/evidencias/pruebas/api_rest/api_21_conflicto_rut_duplicado_409.png) |
+
+### Pruebas Vistas Web (`http://localhost:8080/login`)
 
 #### Capturas Thymeleaf pendientes por agregar en `docs/evidencias/pruebas/vistas_web/`
 - [ ] Pantalla `/login` y flujo **Estudiante** (`/practicas` solo propias sin botones de edición/borrado, `/practicas/nueva` con validación y PRG).
