@@ -1,0 +1,505 @@
+{
+  "info": {
+    "_postman_id": "e8d4f2a1-7b3c-4d9e-9a10-202612060001",
+    "name": "EVA3 - Practicas Profesionales API",
+    "description": "Coleccion Postman v2.1 (importable en Postman y Bruno) con los 21 casos de prueba API-01 a API-21 de eva/Checklist_Pruebas.md.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "practicaEliminarId",
+      "value": "3",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Autenticación (401)",
+      "item": [
+        {
+          "name": "API-01 - Listar practicas sin credenciales (401)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/practicas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "practicas"]
+            }
+          }
+        },
+        {
+          "name": "API-02 - Consultar auditoria sin credenciales (401)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auditoria",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auditoria"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Perfil Estudiante (estudiante1)",
+      "item": [
+        {
+          "name": "API-03 - Listar practicas propias (200)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "estudiante1", "type": "string" },
+                { "key": "password", "value": "Est12345!", "type": "string" }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/practicas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "practicas"]
+            }
+          }
+        },
+        {
+          "name": "API-04 - Crear practica propia ignorando estudianteId ajeno (201)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "estudiante1", "type": "string" },
+                { "key": "password", "value": "Est12345!", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fechaInicio\": \"2026-04-01\",\n  \"fechaTermino\": \"2026-06-30\",\n  \"descripcionActividades\": \"Desarrollo de modulos web con Spring Boot y Thymeleaf.\",\n  \"horasTotales\": 360,\n  \"estado\": \"REGISTRADA\",\n  \"estudianteId\": 2,\n  \"profesorId\": 3,\n  \"empresaId\": 1,\n  \"jefeDirectoId\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/practicas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "practicas"]
+            }
+          }
+        },
+        {
+          "name": "API-05 - Leer practica ajena como estudiante (403)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "estudiante1", "type": "string" },
+                { "key": "password", "value": "Est12345!", "type": "string" }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/practicas/2",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "practicas", "2"]
+            }
+          }
+        },
+        {
+          "name": "API-06 - Actualizar practica como estudiante (403)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "estudiante1", "type": "string" },
+                { "key": "password", "value": "Est12345!", "type": "string" }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fechaInicio\": \"2026-01-05\",\n  \"fechaTermino\": \"2026-03-31\",\n  \"descripcionActividades\": \"Intento de actualizacion no autorizado por rol estudiante.\",\n  \"horasTotales\": 360,\n  \"estado\": \"EN_CURSO\",\n  \"estudianteId\": 1,\n  \"profesorId\": 3,\n  \"empresaId\": 1,\n  \"jefeDirectoId\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/practicas/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "practicas", "1"]
+            }
+          }
+        },
+        {
+          "name": "API-07 - Eliminar practica como estudiante (403)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "estudiante1", "type": "string" },
+                { "key": "password", "value": "Est12345!", "type": "string" }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/practicas/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "practicas", "1"]
+            }
+          }
+        },
+        {
+          "name": "API-08 - Consultar auditoria como estudiante (403)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "estudiante1", "type": "string" },
+                { "key": "password", "value": "Est12345!", "type": "string" }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auditoria",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auditoria"]
+            }
+          }
+        },
+        {
+          "name": "API-09 - Crear empresa como estudiante (403)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "estudiante1", "type": "string" },
+                { "key": "password", "value": "Est12345!", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rutEmpresa\": \"77123456-7\",\n  \"nombre\": \"Innovacion Austral SpA\",\n  \"rubro\": \"Tecnologia\",\n  \"direccion\": \"Av. O'Higgins 500, Concepcion\",\n  \"telefono\": \"+56 41 222 3344\",\n  \"emailContacto\": \"contacto@innovacionaustral.cl\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/empresas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "empresas"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Perfil Profesor (profesor1)",
+      "item": [
+        {
+          "name": "API-10 - Listar todas las practicas (200)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "profesor1", "type": "string" },
+                { "key": "password", "value": "Prof12345!", "type": "string" }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/practicas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "practicas"]
+            }
+          }
+        },
+        {
+          "name": "API-11 - Listar practicas con filtros (200)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "profesor1", "type": "string" },
+                { "key": "password", "value": "Prof12345!", "type": "string" }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/practicas?estado=EN_CURSO",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "practicas"],
+              "query": [
+                { "key": "estado", "value": "EN_CURSO" },
+                { "key": "estudianteId", "value": "1", "disabled": true },
+                { "key": "empresaId", "value": "1", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "API-12 - Crear practica para estudiante2 (201)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "profesor1", "type": "string" },
+                { "key": "password", "value": "Prof12345!", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fechaInicio\": \"2026-05-01\",\n  \"fechaTermino\": \"2026-07-31\",\n  \"descripcionActividades\": \"Administracion de servidores y automatizacion de despliegues.\",\n  \"horasTotales\": 400,\n  \"estado\": \"REGISTRADA\",\n  \"estudianteId\": 2,\n  \"profesorId\": 3,\n  \"empresaId\": 2,\n  \"jefeDirectoId\": 2\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/practicas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "practicas"]
+            }
+          }
+        },
+        {
+          "name": "API-13 - Actualizar practica existente (200)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "profesor1", "type": "string" },
+                { "key": "password", "value": "Prof12345!", "type": "string" }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fechaInicio\": \"2026-01-05\",\n  \"fechaTermino\": \"2026-03-31\",\n  \"descripcionActividades\": \"Implementacion de microservicios REST y pruebas automatizadas JUnit.\",\n  \"horasTotales\": 380,\n  \"estado\": \"FINALIZADA\",\n  \"estudianteId\": 1,\n  \"profesorId\": 3,\n  \"empresaId\": 1,\n  \"jefeDirectoId\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/practicas/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "practicas", "1"]
+            }
+          }
+        },
+        {
+          "name": "API-14 - Eliminar practica por ID (204)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "profesor1", "type": "string" },
+                { "key": "password", "value": "Prof12345!", "type": "string" }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/practicas/{{practicaEliminarId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "practicas", "{{practicaEliminarId}}"]
+            },
+            "description": "Ajusta la variable de coleccion practicaEliminarId con el ID creado en API-04 o API-12 para conservar los registros semilla."
+          }
+        },
+        {
+          "name": "API-15 - Consultar bitacora de auditoria (200)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "profesor1", "type": "string" },
+                { "key": "password", "value": "Prof12345!", "type": "string" }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auditoria?entidad=PracticaProfesional",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auditoria"],
+              "query": [
+                { "key": "entidad", "value": "PracticaProfesional" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Validaciones y Errores (400 / 404 / 409)",
+      "item": [
+        {
+          "name": "API-16 - Fechas invertidas, horas 0 y descripcion corta (400)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "profesor1", "type": "string" },
+                { "key": "password", "value": "Prof12345!", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fechaInicio\": \"2026-06-01\",\n  \"fechaTermino\": \"2026-05-01\",\n  \"descripcionActividades\": \"Corta\",\n  \"horasTotales\": 0,\n  \"estudianteId\": 1,\n  \"profesorId\": 3,\n  \"empresaId\": 1,\n  \"jefeDirectoId\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/practicas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "practicas"]
+            }
+          }
+        },
+        {
+          "name": "API-17 - Regla de negocio: jefe directo de otra empresa (400)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "profesor1", "type": "string" },
+                { "key": "password", "value": "Prof12345!", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fechaInicio\": \"2026-05-01\",\n  \"fechaTermino\": \"2026-07-31\",\n  \"descripcionActividades\": \"Prueba de inconsistencia entre empresa y jefe directo.\",\n  \"horasTotales\": 320,\n  \"estado\": \"REGISTRADA\",\n  \"estudianteId\": 1,\n  \"profesorId\": 3,\n  \"empresaId\": 1,\n  \"jefeDirectoId\": 2\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/practicas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "practicas"]
+            }
+          }
+        },
+        {
+          "name": "API-18 - RUT chileno invalido en empresa (400)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "profesor1", "type": "string" },
+                { "key": "password", "value": "Prof12345!", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rutEmpresa\": \"76543210-9\",\n  \"nombre\": \"Empresa Rut Invalido SpA\",\n  \"rubro\": \"Software\",\n  \"direccion\": \"Calle Falsa 123, Santiago\",\n  \"telefono\": \"+56 2 2333 4444\",\n  \"emailContacto\": \"rrhh@invalido.cl\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/empresas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "empresas"]
+            }
+          }
+        },
+        {
+          "name": "API-19 - Practica inexistente (404)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "profesor1", "type": "string" },
+                { "key": "password", "value": "Prof12345!", "type": "string" }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/practicas/99999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "practicas", "99999"]
+            }
+          }
+        },
+        {
+          "name": "API-20 - Eliminar empresa con practicas asociadas (409)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "profesor1", "type": "string" },
+                { "key": "password", "value": "Prof12345!", "type": "string" }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/empresas/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "empresas", "1"]
+            }
+          }
+        },
+        {
+          "name": "API-21 - Crear empresa con RUT duplicado (409)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "profesor1", "type": "string" },
+                { "key": "password", "value": "Prof12345!", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rutEmpresa\": \"76543210-3\",\n  \"nombre\": \"TechSur Duplicada SpA\",\n  \"rubro\": \"Desarrollo de Software\",\n  \"direccion\": \"Av. Providencia 1450, Santiago\",\n  \"telefono\": \"+56 2 2456 7890\",\n  \"emailContacto\": \"duplicada@techsur.cl\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/empresas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "empresas"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -99,3 +99,70 @@ Authorization: Basic profesor1 Prof12345!
 ### 12. Conflicto al borrar empresa con practicas asociadas -> 409 Conflict
 DELETE http://localhost:8080/api/empresas/1
 Authorization: Basic profesor1 Prof12345!
+
+### 13. Eliminar practica como Profesor -> 204 No Content
+# Nota: reemplaza 3 por el ID de una practica creada en el paso 3 o 7 para conservar los registros semilla.
+DELETE http://localhost:8080/api/practicas/3
+Authorization: Basic profesor1 Prof12345!
+
+### 14. Regla de negocio: jefe directo no pertenece a la empresa -> 400 Bad Request
+POST http://localhost:8080/api/practicas
+Authorization: Basic profesor1 Prof12345!
+Content-Type: application/json
+
+{
+  "fechaInicio": "2026-05-01",
+  "fechaTermino": "2026-07-31",
+  "descripcionActividades": "Prueba de inconsistencia entre empresa y jefe directo.",
+  "horasTotales": 320,
+  "estado": "REGISTRADA",
+  "estudianteId": 1,
+  "profesorId": 3,
+  "empresaId": 1,
+  "jefeDirectoId": 2
+}
+
+### 15. Estudiante intenta crear empresa -> 403 Forbidden
+POST http://localhost:8080/api/empresas
+Authorization: Basic estudiante1 Est12345!
+Content-Type: application/json
+
+{
+  "rutEmpresa": "77123456-7",
+  "nombre": "Innovacion Austral SpA",
+  "rubro": "Tecnologia",
+  "direccion": "Av. O'Higgins 500, Concepcion",
+  "telefono": "+56 41 222 3344",
+  "emailContacto": "contacto@innovacionaustral.cl"
+}
+
+### 16. RUT chileno invalido al crear empresa -> 400 Bad Request
+POST http://localhost:8080/api/empresas
+Authorization: Basic profesor1 Prof12345!
+Content-Type: application/json
+
+{
+  "rutEmpresa": "76543210-9",
+  "nombre": "Empresa Rut Invalido SpA",
+  "rubro": "Software",
+  "direccion": "Calle Falsa 123, Santiago",
+  "telefono": "+56 2 2333 4444",
+  "emailContacto": "rrhh@invalido.cl"
+}
+
+### 17. Conflicto al crear empresa con RUT duplicado -> 409 Conflict
+POST http://localhost:8080/api/empresas
+Authorization: Basic profesor1 Prof12345!
+Content-Type: application/json
+
+{
+  "rutEmpresa": "76543210-3",
+  "nombre": "TechSur Duplicada SpA",
+  "rubro": "Desarrollo de Software",
+  "direccion": "Av. Providencia 1450, Santiago",
+  "telefono": "+56 2 2456 7890",
+  "emailContacto": "duplicada@techsur.cl"
+}
+
+### 18. Acceso a auditoria sin credenciales -> 401 Unauthorized (JSON)
+GET http://localhost:8080/api/auditoria
