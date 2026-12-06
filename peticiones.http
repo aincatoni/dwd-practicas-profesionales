@@ -1,11 +1,14 @@
-### 1. Acceso sin credenciales -> 401 Unauthorized (JSON)
+### API-01. Acceso a practicas sin credenciales -> 401 Unauthorized (JSON)
 GET http://localhost:8080/api/practicas
 
-### 2. Listar practicas como Estudiante (solo ve las suyas)
+### API-02. Acceso a auditoria sin credenciales -> 401 Unauthorized (JSON)
+GET http://localhost:8080/api/auditoria
+
+### API-03. Listar practicas como Estudiante (solo ve las suyas) -> 200 OK
 GET http://localhost:8080/api/practicas
 Authorization: Basic estudiante1 Est12345!
 
-### 3. Crear practica como Estudiante (asigna su propio ID aunque se envie otro) -> 201 Created
+### API-04. Crear practica como Estudiante (asigna su propio ID aunque se envie otro) -> 201 Created
 POST http://localhost:8080/api/practicas
 Authorization: Basic estudiante1 Est12345!
 Content-Type: application/json
@@ -22,23 +25,58 @@ Content-Type: application/json
   "jefeDirectoId": 1
 }
 
-### 4. Estudiante intenta leer practica ajena -> 403 Forbidden
+### API-05. Estudiante intenta leer practica ajena -> 403 Forbidden
 GET http://localhost:8080/api/practicas/2
 Authorization: Basic estudiante1 Est12345!
 
-### 5. Estudiante intenta eliminar practica o consultar auditoria -> 403 Forbidden
+### API-06. Estudiante intenta actualizar practica -> 403 Forbidden
+PUT http://localhost:8080/api/practicas/1
+Authorization: Basic estudiante1 Est12345!
+Content-Type: application/json
+
+{
+  "fechaInicio": "2026-01-05",
+  "fechaTermino": "2026-03-31",
+  "descripcionActividades": "Intento de actualizacion no autorizado por rol estudiante.",
+  "horasTotales": 360,
+  "estado": "EN_CURSO",
+  "estudianteId": 1,
+  "profesorId": 3,
+  "empresaId": 1,
+  "jefeDirectoId": 1
+}
+
+### API-07. Estudiante intenta eliminar practica -> 403 Forbidden
 DELETE http://localhost:8080/api/practicas/1
 Authorization: Basic estudiante1 Est12345!
 
-###
+### API-08. Estudiante intenta consultar auditoria -> 403 Forbidden
 GET http://localhost:8080/api/auditoria
 Authorization: Basic estudiante1 Est12345!
 
-### 6. Listar todas las practicas como Profesor (con filtros opcionales)
+### API-09. Estudiante intenta crear empresa -> 403 Forbidden
+POST http://localhost:8080/api/empresas
+Authorization: Basic estudiante1 Est12345!
+Content-Type: application/json
+
+{
+  "rutEmpresa": "77123456-7",
+  "nombre": "Innovacion Austral SpA",
+  "rubro": "Tecnologia",
+  "direccion": "Av. O'Higgins 500, Concepcion",
+  "telefono": "+56 41 222 3344",
+  "emailContacto": "contacto@innovacionaustral.cl"
+}
+
+### API-10. Listar todas las practicas como Profesor (sin filtros) -> 200 OK
+GET http://localhost:8080/api/practicas
+Authorization: Basic profesor1 Prof12345!
+
+### API-11. Listar todas las practicas como Profesor (con filtros opcionales) -> 200 OK
 GET http://localhost:8080/api/practicas?estado=EN_CURSO
 Authorization: Basic profesor1 Prof12345!
 
-### 7. Crear practica como Profesor en nombre de estudiante2 -> 201 Created
+### API-12. Crear practica como Profesor en nombre de estudiante2 -> 201 Created
 POST http://localhost:8080/api/practicas
 Authorization: Basic profesor1 Prof12345!
 Content-Type: application/json
@@ -55,7 +93,7 @@ Content-Type: application/json
   "jefeDirectoId": 2
 }
 
-### 8. Actualizar practica como Profesor -> 200 OK
+### API-13. Actualizar practica como Profesor -> 200 OK
 PUT http://localhost:8080/api/practicas/1
 Authorization: Basic profesor1 Prof12345!
 Content-Type: application/json
@@ -72,11 +110,16 @@ Content-Type: application/json
   "jefeDirectoId": 1
 }
 
-### 9. Consultar bitacora de auditoria en tiempo real (Profesor) -> 200 OK
+### API-14. Eliminar practica como Profesor -> 204 No Content
+# Nota: reemplaza 3 por el ID de una practica creada en API-04 o API-12 para conservar los registros semilla.
+DELETE http://localhost:8080/api/practicas/3
+Authorization: Basic profesor1 Prof12345!
+
+### API-15. Consultar bitacora de auditoria en tiempo real (Profesor) -> 200 OK
 GET http://localhost:8080/api/auditoria?entidad=PracticaProfesional
 Authorization: Basic profesor1 Prof12345!
 
-### 10. Error de validacion (fechas invertidas y horas invalidas) -> 400 Bad Request
+### API-16. Error de validacion (fechas invertidas, horas 0 y descripcion corta) -> 400 Bad Request
 POST http://localhost:8080/api/practicas
 Authorization: Basic profesor1 Prof12345!
 Content-Type: application/json
@@ -92,20 +135,7 @@ Content-Type: application/json
   "jefeDirectoId": 1
 }
 
-### 11. Recurso inexistente -> 404 Not Found
-GET http://localhost:8080/api/practicas/99999
-Authorization: Basic profesor1 Prof12345!
-
-### 12. Conflicto al borrar empresa con practicas asociadas -> 409 Conflict
-DELETE http://localhost:8080/api/empresas/1
-Authorization: Basic profesor1 Prof12345!
-
-### 13. Eliminar practica como Profesor -> 204 No Content
-# Nota: reemplaza 3 por el ID de una practica creada en el paso 3 o 7 para conservar los registros semilla.
-DELETE http://localhost:8080/api/practicas/3
-Authorization: Basic profesor1 Prof12345!
-
-### 14. Regla de negocio: jefe directo no pertenece a la empresa -> 400 Bad Request
+### API-17. Regla de negocio: jefe directo no pertenece a la empresa -> 400 Bad Request
 POST http://localhost:8080/api/practicas
 Authorization: Basic profesor1 Prof12345!
 Content-Type: application/json
@@ -122,21 +152,7 @@ Content-Type: application/json
   "jefeDirectoId": 2
 }
 
-### 15. Estudiante intenta crear empresa -> 403 Forbidden
-POST http://localhost:8080/api/empresas
-Authorization: Basic estudiante1 Est12345!
-Content-Type: application/json
-
-{
-  "rutEmpresa": "77123456-7",
-  "nombre": "Innovacion Austral SpA",
-  "rubro": "Tecnologia",
-  "direccion": "Av. O'Higgins 500, Concepcion",
-  "telefono": "+56 41 222 3344",
-  "emailContacto": "contacto@innovacionaustral.cl"
-}
-
-### 16. RUT chileno invalido al crear empresa -> 400 Bad Request
+### API-18. RUT chileno invalido al crear empresa -> 400 Bad Request
 POST http://localhost:8080/api/empresas
 Authorization: Basic profesor1 Prof12345!
 Content-Type: application/json
@@ -150,7 +166,15 @@ Content-Type: application/json
   "emailContacto": "rrhh@invalido.cl"
 }
 
-### 17. Conflicto al crear empresa con RUT duplicado -> 409 Conflict
+### API-19. Recurso inexistente -> 404 Not Found
+GET http://localhost:8080/api/practicas/99999
+Authorization: Basic profesor1 Prof12345!
+
+### API-20. Conflicto al borrar empresa con practicas asociadas -> 409 Conflict
+DELETE http://localhost:8080/api/empresas/1
+Authorization: Basic profesor1 Prof12345!
+
+### API-21. Conflicto al crear empresa con RUT duplicado -> 409 Conflict
 POST http://localhost:8080/api/empresas
 Authorization: Basic profesor1 Prof12345!
 Content-Type: application/json
@@ -163,6 +187,3 @@ Content-Type: application/json
   "telefono": "+56 2 2456 7890",
   "emailContacto": "duplicada@techsur.cl"
 }
-
-### 18. Acceso a auditoria sin credenciales -> 401 Unauthorized (JSON)
-GET http://localhost:8080/api/auditoria
