@@ -9,7 +9,7 @@
 * **Asignatura:** Desarrollo de Software Web II (`IF205IINF`)
 * **Unidad Temática:** Unidad 3 – Integración de Bases de Datos y Operaciones CRUD con Spring Boot
 * **Docente:** Víctor Israel Cofré Farías
-* **Estudiante(s):** Ain Catoni - Pía Alarcón
+* **Estudiante(s):** Ain Cortés Catoni - Pía Alarcón Cabello
 * **Sección:** 51
 * **Año:** 2026
 
