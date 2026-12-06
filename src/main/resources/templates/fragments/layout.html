@@ -7,23 +7,36 @@
     <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
 <body>
-<header class="topbar" th:fragment="cabecera">
+<header class="topbar" th:fragment="cabecera(seccionActiva)">
     <a href="#contenido" class="skip-link visually-hidden">Saltar al contenido principal</a>
     <div class="shell nav">
         <a class="brand" th:href="@{/practicas}">
-            <span class="brand-icon" aria-hidden="true">PP</span>
-            <span>Prácticas IPSS</span>
+            <span class="brand-mark" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+            </span>
+            <span class="brand-copy">
+                <span class="brand-eyebrow">Gestión Académica</span>
+                <span class="brand-title">Prácticas Profesionales</span>
+            </span>
         </a>
         <nav class="nav-links" aria-label="Navegación principal" sec:authorize="isAuthenticated()">
-            <a th:href="@{/practicas}">Prácticas</a>
-            <a th:href="@{/empresas}">Empresas</a>
-            <a th:href="@{/jefes-directos}">Jefes Directos</a>
-            <a th:href="@{/auditoria}" sec:authorize="hasRole('PROFESOR')">Auditoría</a>
+            <a th:href="@{/practicas}"
+               th:attr="aria-current=${seccionActiva == 'practicas' ? 'page' : null}">Prácticas</a>
+            <a th:href="@{/empresas}"
+               th:attr="aria-current=${seccionActiva == 'empresas' ? 'page' : null}">Empresas</a>
+            <a th:href="@{/jefes-directos}"
+               th:attr="aria-current=${seccionActiva == 'jefes' ? 'page' : null}">Jefes Directos</a>
+            <a th:href="@{/auditoria}"
+               sec:authorize="hasRole('PROFESOR')"
+               th:attr="aria-current=${seccionActiva == 'auditoria' ? 'page' : null}">Auditoría</a>
         </nav>
         <div class="user-bar" sec:authorize="isAuthenticated()">
             <span class="user-pill">
                 <span th:text="${#authentication.principal.nombreCompleto}">Usuario</span>
-                (<span th:text="${#authentication.principal.rol}">ROL</span>)
+                <span class="role-tag" th:text="${#authentication.principal.rol}">ROL</span>
             </span>
             <form class="logout-form" th:action="@{/logout}" method="post">
                 <button type="submit" class="btn-logout">Cerrar sesión</button>
@@ -33,7 +46,7 @@
 </header>
 
 <footer class="shell footer" th:fragment="pie">
-    <span>Sistema de Gestión de Prácticas Profesionales — IPSS</span>
+    <span>Sistema de Gestión de Prácticas Profesionales</span>
     <span>Control por perfiles, validación de dominio y auditoría en tiempo real</span>
 </footer>
 </body>

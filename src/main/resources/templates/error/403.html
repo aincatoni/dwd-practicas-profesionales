@@ -2,13 +2,13 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Acceso denegado (403)')}"></head>
 <body>
-<header th:replace="~{fragments/layout :: cabecera}"></header>
+<header th:replace="~{fragments/layout :: cabecera('')}"></header>
 
 <main id="contenido" class="shell main">
     <section class="panel confirmation narrow-shell">
-        <p class="eyebrow">HTTP 403 · Acceso Denegado</p>
+        <p class="eyebrow eyebrow-danger">HTTP 403 · Acceso Denegado</p>
         <h1>No tienes permiso para acceder a este recurso</h1>
-        <p th:text="${mensajeError != null ? mensajeError : 'Tu perfil actual no está autorizado para ejecutar esta acción.'}">
+        <p class="subtitle" th:text="${mensajeError != null ? mensajeError : 'Tu perfil actual no está autorizado para ejecutar esta acción.'}">
             Tu perfil actual no está autorizado para ejecutar esta acción.
         </p>
         <div class="form-actions">

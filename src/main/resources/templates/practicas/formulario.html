@@ -2,7 +2,7 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head(${editando ? 'Editar práctica' : 'Registrar práctica'})}"></head>
 <body>
-<header th:replace="~{fragments/layout :: cabecera}"></header>
+<header th:replace="~{fragments/layout :: cabecera('practicas')}"></header>
 
 <main id="contenido" class="shell main">
     <div class="form-shell">
@@ -19,7 +19,7 @@
         <section class="panel form-panel">
             <form th:action="@{${accion}}" th:object="${practicaForm}" method="post" novalidate>
                 <div class="notice error" role="alert" th:if="${#fields.hasGlobalErrors()}">
-                    <p th:each="err : ${#fields.globalErrors()}" th:text="${err}" style="margin: 0;"></p>
+                    <p class="m-0" th:each="err : ${#fields.globalErrors()}" th:text="${err}"></p>
                 </div>
 
                 <div class="form-grid">

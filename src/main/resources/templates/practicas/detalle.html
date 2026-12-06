@@ -2,29 +2,36 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{fragments/layout :: head('Detalle de Práctica')}"></head>
 <body>
-<header th:replace="~{fragments/layout :: cabecera}"></header>
+<header th:replace="~{fragments/layout :: cabecera('practicas')}"></header>
 
 <main id="contenido" class="shell main">
     <a class="back-link" th:href="@{/practicas}">← Volver al listado de prácticas</a>
 
-    <div class="page-heading">
-        <div>
-            <p class="eyebrow" th:text="'Práctica #' + ${practica.id}">Práctica #1</p>
-            <h1 th:text="${practica.estudianteNombre}">Nombre Estudiante</h1>
-            <span class="badge"
-                  th:classappend="' badge-' + ${#strings.toLowerCase(practica.estado.name())}"
-                  th:text="${practica.estado}">ESTADO</span>
+    <section class="detail-hero">
+        <div class="detail-hero-top">
+            <div>
+                <p class="eyebrow" th:text="'Práctica #' + ${practica.id}">Práctica #1</p>
+                <h1 th:text="${practica.estudianteNombre}">Nombre Estudiante</h1>
+                <div class="hero-meta">
+                    <span class="badge"
+                          th:classappend="' badge-' + ${#strings.toLowerCase(practica.estado.name())}"
+                          th:text="${practica.estado}">ESTADO</span>
+                    <span class="hero-meta-pill" th:text="${practica.horasTotales} + ' horas'">360 horas</span>
+                    <span class="hero-meta-pill" th:text="${practica.fechaInicio} + ' al ' + ${practica.fechaTermino}">Fechas</span>
+                    <span class="hero-meta-pill" th:text="${practica.empresaNombre}">Empresa</span>
+                </div>
+            </div>
+            <div class="actions" sec:authorize="hasRole('PROFESOR')">
+                <a class="button secondary-dark" th:href="@{/practicas/{id}/editar(id=${practica.id})}">Editar</a>
+                <a class="button danger" th:href="@{/practicas/{id}/eliminar(id=${practica.id})}">Eliminar</a>
+            </div>
         </div>
-        <div class="actions" sec:authorize="hasRole('PROFESOR')">
-            <a class="button secondary" th:href="@{/practicas/{id}/editar(id=${practica.id})}">Editar</a>
-            <a class="button danger" th:href="@{/practicas/{id}/eliminar(id=${practica.id})}">Eliminar</a>
-        </div>
-    </div>
+    </section>
 
     <div class="cards-grid">
         <section class="panel card-body">
             <h2>Detalles de la Práctica</h2>
-            <dl class="detail-list" style="margin-top: 1rem;">
+            <dl class="detail-list">
                 <dt>Fecha de inicio</dt>
                 <dd th:text="${practica.fechaInicio}">2026-01-01</dd>
                 <dt>Fecha de término</dt>
@@ -38,7 +45,7 @@
 
         <section class="panel card-body">
             <h2>Estudiante</h2>
-            <dl class="detail-list" style="margin-top: 1rem;">
+            <dl class="detail-list">
                 <dt>Nombre completo</dt>
                 <dd th:text="${practica.estudianteNombre}">Nombre</dd>
                 <dt>RUT</dt>
@@ -52,7 +59,7 @@
 
         <section class="panel card-body">
             <h2>Empresa y Jefe Directo</h2>
-            <dl class="detail-list" style="margin-top: 1rem;">
+            <dl class="detail-list">
                 <dt>Empresa receptora</dt>
                 <dd th:text="${practica.empresaNombre} + ' (' + ${practica.empresaRut} + ')'">Empresa</dd>
                 <dt>Rubro y dirección</dt>
@@ -66,7 +73,7 @@
 
         <section class="panel card-body">
             <h2>Profesor Supervisor y Trazabilidad</h2>
-            <dl class="detail-list" style="margin-top: 1rem;">
+            <dl class="detail-list">
                 <dt>Profesor supervisor</dt>
                 <dd th:text="${practica.profesorNombre}">Profesor</dd>
                 <dt>Departamento y especialidad</dt>

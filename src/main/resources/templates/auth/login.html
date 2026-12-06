@@ -5,92 +5,116 @@
 <header class="topbar">
     <div class="shell nav">
         <span class="brand">
-            <span class="brand-icon" aria-hidden="true">PP</span>
-            <span>Prácticas IPSS</span>
+            <span class="brand-mark" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+            </span>
+            <span class="brand-copy">
+                <span class="brand-eyebrow">Gestión Académica</span>
+                <span class="brand-title">Prácticas Profesionales</span>
+            </span>
         </span>
     </div>
 </header>
 
 <main id="contenido" class="shell main">
     <div class="login-shell">
-        <div class="page-heading">
-            <div>
+        <div class="auth-card">
+            <section class="auth-main">
                 <p class="eyebrow">Acceso al Sistema</p>
                 <h1>Iniciar sesión</h1>
-                <p class="subtitle">Ingresa con tu cuenta de estudiante o profesor supervisor.</p>
-            </div>
-        </div>
+                <p class="subtitle field-stack">Ingresa con tu cuenta de estudiante o profesor supervisor.</p>
 
-        <div class="notice error" role="alert" th:if="${param.error}">
-            Usuario o contraseña incorrectos. Verifica tus credenciales e intenta nuevamente.
-        </div>
-        <div class="notice success" role="status" th:if="${param.logout}">
-            Sesión cerrada correctamente.
-        </div>
-
-        <section class="panel form-panel">
-            <form th:action="@{/login}" method="post" aria-labelledby="titulo-login">
-                <h2 id="titulo-login" class="visually-hidden">Formulario de inicio de sesión</h2>
-                <div class="field" style="margin-bottom: 1rem;">
-                    <label for="username">Nombre de usuario</label>
-                    <input type="text"
-                           id="username"
-                           name="username"
-                           autocomplete="username"
-                           autocorrect="off"
-                           autocapitalize="none"
-                           spellcheck="false"
-                           required
-                           autofocus>
+                <div class="notice error" role="alert" th:if="${loginError}">
+                    Usuario o contraseña incorrectos. Verifica tus credenciales e intenta nuevamente.
+                </div>
+                <div class="notice success" role="status" th:if="${logoutSuccess}">
+                    Sesión cerrada correctamente.
                 </div>
 
-                <div class="field" style="margin-bottom: 1.5rem;">
-                    <label for="password">Contraseña</label>
-                    <input type="password"
-                           id="password"
-                           name="password"
-                           autocomplete="current-password"
-                           required>
+                <form th:action="@{/login}" method="post" aria-labelledby="titulo-login">
+                    <h2 id="titulo-login" class="visually-hidden">Formulario de inicio de sesión</h2>
+                    <div class="field field-stack">
+                        <label for="username">Nombre de usuario</label>
+                        <input type="text"
+                               id="username"
+                               name="username"
+                               autocomplete="username"
+                               autocorrect="off"
+                               autocapitalize="none"
+                               spellcheck="false"
+                               required
+                               autofocus>
+                    </div>
+
+                    <div class="field field-stack">
+                        <label for="password">Contraseña</label>
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               autocomplete="current-password"
+                               required>
+                    </div>
+
+                    <button type="submit" class="button primary w-full">Ingresar</button>
+                </form>
+
+                <hr class="auth-divider">
+
+                <div class="feature-chips" aria-label="Capacidades de la plataforma">
+                    <span class="chip">Control por perfiles</span>
+                    <span class="chip">Validación de dominio</span>
+                    <span class="chip">Auditoría en tiempo real</span>
+                </div>
+            </section>
+
+            <aside class="auth-aside" aria-labelledby="demo-aside-titulo">
+                <div>
+                    <p class="eyebrow">Seguimiento de Prácticas</p>
+                    <h2 id="demo-aside-titulo" class="auth-aside-title">Gestión organizada para estudiantes y docentes</h2>
+                    <p class="auth-aside-copy">
+                        Administra registros de prácticas profesionales, empresas receptoras, jefes directos y trazabilidad en una sola plataforma.
+                    </p>
                 </div>
 
-                <button type="submit" class="button primary" style="width: 100%;">Ingresar</button>
-            </form>
-        </section>
-
-        <section class="panel">
-            <div class="panel-heading">
-                <h2>Usuarios de demostración</h2>
-            </div>
-            <div class="table-wrap" tabindex="0" role="region" aria-labelledby="demo-users-caption">
-                <table>
-                    <caption id="demo-users-caption" class="sr-caption">Credenciales cargadas por defecto para pruebas</caption>
-                    <thead>
-                    <tr>
-                        <th scope="col">Perfil</th>
-                        <th scope="col">Usuario</th>
-                        <th scope="col">Contraseña</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr>
-                        <td data-label="Perfil">Estudiante 1</td>
-                        <td data-label="Usuario"><code>estudiante1</code></td>
-                        <td data-label="Contraseña"><code>Est12345!</code></td>
-                    </tr>
-                    <tr>
-                        <td data-label="Perfil">Estudiante 2</td>
-                        <td data-label="Usuario"><code>estudiante2</code></td>
-                        <td data-label="Contraseña"><code>Est12345!</code></td>
-                    </tr>
-                    <tr>
-                        <td data-label="Perfil">Profesor Supervisor</td>
-                        <td data-label="Usuario"><code>profesor1</code></td>
-                        <td data-label="Contraseña"><code>Prof12345!</code></td>
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
+                <section class="demo-card">
+                    <div class="panel-heading">
+                        <h3 class="m-0">Usuarios de demostración</h3>
+                    </div>
+                    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="demo-users-caption">
+                        <table>
+                            <caption id="demo-users-caption" class="sr-caption">Credenciales cargadas por defecto para pruebas</caption>
+                            <thead>
+                            <tr>
+                                <th scope="col">Perfil</th>
+                                <th scope="col">Usuario</th>
+                                <th scope="col">Contraseña</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td data-label="Perfil">Estudiante 1</td>
+                                <td data-label="Usuario"><code>estudiante1</code></td>
+                                <td data-label="Contraseña"><code>Est12345!</code></td>
+                            </tr>
+                            <tr>
+                                <td data-label="Perfil">Estudiante 2</td>
+                                <td data-label="Usuario"><code>estudiante2</code></td>
+                                <td data-label="Contraseña"><code>Est12345!</code></td>
+                            </tr>
+                            <tr>
+                                <td data-label="Perfil">Profesor Supervisor</td>
+                                <td data-label="Usuario"><code>profesor1</code></td>
+                                <td data-label="Contraseña"><code>Prof12345!</code></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </aside>
+        </div>
     </div>
 </main>
 

@@ -2,14 +2,14 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Confirmar eliminación')}"></head>
 <body>
-<header th:replace="~{fragments/layout :: cabecera}"></header>
+<header th:replace="~{fragments/layout :: cabecera('practicas')}"></header>
 
 <main id="contenido" class="shell main">
     <div class="narrow-shell">
         <a class="back-link" th:href="@{/practicas}">← Volver al listado</a>
 
         <section class="panel confirmation">
-            <p class="eyebrow">Confirmación Requerida</p>
+            <p class="eyebrow eyebrow-danger">Confirmación Requerida</p>
             <h1>¿Eliminar esta práctica profesional?</h1>
             <p class="subtitle">Esta acción eliminará el registro y dejará constancia en la bitácora de auditoría.</p>
 

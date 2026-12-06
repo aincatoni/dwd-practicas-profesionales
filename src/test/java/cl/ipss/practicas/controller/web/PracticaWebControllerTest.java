@@ -107,6 +107,23 @@ class PracticaWebControllerTest {
                 .andExpect(view().name("auth/login"))
                 .andExpect(content().string(containsString("estudiante1")))
                 .andExpect(content().string(containsString("profesor1")));
+
+        var loginFallido = mockMvc.perform(post("/login")
+                        .with(csrf())
+                        .param("username", "estudiante1")
+                        .param("password", "Incorrecta!"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/login"))
+                .andReturn();
+
+        var sesion = loginFallido.getRequest().getSession(false);
+        mockMvc.perform(get("/login").session((org.springframework.mock.web.MockHttpSession) sesion))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Usuario o contraseña incorrectos")));
+
+        mockMvc.perform(get("/login").session((org.springframework.mock.web.MockHttpSession) sesion))
+                .andExpect(status().isOk())
+                .andExpect(content().string(not(containsString("Usuario o contraseña incorrectos"))));
     }
 
     @Test
@@ -237,6 +254,22 @@ class PracticaWebControllerTest {
                 .andExpect(view().name("auditoria/lista"))
                 .andExpect(content().string(containsString("ACTUALIZAR")))
                 .andExpect(content().string(containsString("ELIMINAR")));
+
+        mockMvc.perform(get("/auditoria")
+                        .param("entidad", "PracticaProfesional #" + practicaEst2.getId())
+                        .with(user(prof1Details)))
+                .andExpect(status().isOk())
+                .andExpect(view().name("auditoria/lista"))
+                .andExpect(content().string(containsString("PracticaProfesional #" + practicaEst2.getId())))
+                .andExpect(content().string(containsString("ACTUALIZAR")));
+
+        mockMvc.perform(get("/auditoria")
+                        .param("entidad", "PracticaProfesional #999999")
+                        .with(user(prof1Details)))
+                .andExpect(status().isOk())
+                .andExpect(view().name("auditoria/lista"))
+                .andExpect(content().string(containsString("0 eventos")))
+                .andExpect(content().string(containsString("No se encontraron eventos de auditoría con los criterios seleccionados.")));
 
         mockMvc.perform(post("/empresas")
                         .with(user(prof1Details))

@@ -12,10 +12,12 @@ public interface AuditoriaEventoRepository extends JpaRepository<AuditoriaEvento
 
     @Query("""
             SELECT a FROM AuditoriaEvento a
-            WHERE (:entidad IS NULL OR UPPER(a.entidad) = UPPER(:entidad))
+            WHERE (:entidad IS NULL OR LOWER(a.entidad) LIKE LOWER(CONCAT('%', :entidad, '%')))
+              AND (:entidadId IS NULL OR a.entidadId = :entidadId)
               AND (:accion IS NULL OR a.accion = :accion)
             ORDER BY a.fechaHora DESC, a.id DESC
             """)
     List<AuditoriaEvento> buscarConFiltros(@Param("entidad") String entidad,
+                                           @Param("entidadId") Long entidadId,
                                            @Param("accion") AccionAuditoria accion);
 }

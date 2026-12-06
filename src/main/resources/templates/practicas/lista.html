@@ -2,7 +2,7 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{fragments/layout :: head('Prácticas Profesionales')}"></head>
 <body>
-<header th:replace="~{fragments/layout :: cabecera}"></header>
+<header th:replace="~{fragments/layout :: cabecera('practicas')}"></header>
 
 <main id="contenido" class="shell main">
     <div class="page-heading">
@@ -23,7 +23,7 @@
     <div class="notice error" role="alert" th:if="${error}" th:text="${error}"></div>
 
     <section class="panel filter-panel" sec:authorize="hasRole('PROFESOR')">
-        <h2 style="margin-bottom: 1rem;">Filtrar prácticas</h2>
+        <h2 class="section-title-sm">Filtrar prácticas</h2>
         <search>
             <form th:action="@{/practicas}" method="get" class="filter-grid">
                 <div class="field">
@@ -59,7 +59,7 @@
                         </option>
                     </select>
                 </div>
-                <div style="display: flex; gap: 0.65rem;">
+                <div class="filter-actions">
                     <button type="submit" class="button primary">Aplicar filtros</button>
                     <a class="button secondary" th:href="@{/practicas}">Limpiar</a>
                 </div>
@@ -75,7 +75,7 @@
 
         <div class="empty" th:if="${#lists.isEmpty(practicas)}">
             <p class="subtitle">No hay prácticas registradas con los criterios seleccionados.</p>
-            <div style="margin-top: 1rem;">
+            <div class="mt-sm">
                 <a class="button primary" th:href="@{/practicas/nueva}">Registrar primera práctica</a>
             </div>
         </div>

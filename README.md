@@ -362,7 +362,35 @@ Todas las capturas de configuración, base de datos, pruebas automatizadas y eje
 
 ### Pruebas Vistas Web (`http://localhost:8080/login`)
 
-#### Capturas Thymeleaf pendientes por agregar en `docs/evidencias/pruebas/vistas_web/`
-- [ ] Pantalla `/login` y flujo **Estudiante** (`/practicas` solo propias sin botones de edición/borrado, `/practicas/nueva` con validación y PRG).
-- [ ] Flujo **Profesor** (`/practicas` con filtros, `/practicas/{id}/editar`, confirmación `/practicas/{id}/eliminar`, `/empresas`, `/jefes-directos` y `/auditoria`).
-- [ ] Páginas de error web `403` (`/error/403.html`) y `404` (`/error/404.html`).
+#### 1. Autenticación y Sesión
+
+| Caso | Evidencia |
+|---|---|
+| `WEB-01`. Redirección anónima a `/login` y pantalla de inicio de sesión | ![WEB-01 Login](docs/evidencias/pruebas/vistas_web/web_01.png) |
+| Error de credenciales (`Usuario o contraseña incorrectos`) | ![Login error credenciales](docs/evidencias/pruebas/vistas_web/usuario_o_pass_incorrectos.png) |
+| `WEB-07`. Cierre de sesión (`POST /logout`) con aviso de confirmación | ![Logout](docs/evidencias/pruebas/vistas_web/sesion_cerrada_correctamente.png) |
+
+#### 2. Perfil Estudiante (`estudiante1`)
+
+| Caso | Evidencia |
+|---|---|
+| `WEB-02` / `WEB-03`. Listado de prácticas del estudiante (sin editar, eliminar ni auditoría) | ![WEB-02 Estudiante practicas](docs/evidencias/pruebas/vistas_web/web_02.png) ![WEB-02-01](docs/evidencias/pruebas/vistas_web/web_02_01.png) ![WEB-02-02](docs/evidencias/pruebas/vistas_web/web_02_02.png) |
+| Consulta de catálogo de empresas (solo lectura) | ![Estudiante empresas](docs/evidencias/pruebas/vistas_web/estudiante_empresas.png) |
+| Consulta de catálogo de jefes directos (solo lectura) | ![Estudiante jefes](docs/evidencias/pruebas/vistas_web/estudiante_jefes_directos.png) |
+| `WEB-04`. Validación de fechas invertidas en `/practicas/nueva` | ![Validacion fechas invertidas](docs/evidencias/pruebas/vistas_web/fechas_invertidas.png) ![Validacion fechas invertidas detalle](docs/evidencias/pruebas/vistas_web/fechas_invertidas_01.png) |
+| `WEB-06`. Acceso denegado a recurso no autorizado (`403 Forbidden`) | ![Vista 403](docs/evidencias/pruebas/vistas_web/403_acceso_denegado.png) |
+
+#### 3. Perfil Profesor (`profesor1`)
+
+| Caso | Evidencia |
+|---|---|
+| `WEB-08`. Listado completo de prácticas con filtros y acciones | ![Profesor practicas](docs/evidencias/pruebas/vistas_web/profesor_practicas.png) |
+| `WEB-09`. Filtros en `/practicas` por estudiante, empresa y estado | ![Filtro estudiante](docs/evidencias/pruebas/vistas_web/profesor_filtrar_practicas_por_estudiante.png) ![Filtro empresa](docs/evidencias/pruebas/vistas_web/profesor_practicas_filtrar_por_empresas.png) ![Filtro estado](docs/evidencias/pruebas/vistas_web/profesor_practicas_filtrar_por_estado.png) |
+| Ficha de detalle (`/practicas/{id}`) | ![Ver detalle practica](docs/evidencias/pruebas/vistas_web/profesor_ver_practica.png) |
+| `WEB-10`. Creación de nueva práctica (`/practicas/nueva`) | ![Crear practica](docs/evidencias/pruebas/vistas_web/creacion_practica.png) ![Crear practica resultado](docs/evidencias/pruebas/vistas_web/creacion_practica_01.png) |
+| `WEB-11`. Edición de práctica (`/practicas/{id}/editar`) | ![Editar practica 1](docs/evidencias/pruebas/vistas_web/profesor_editar_practica_01.png) ![Editar practica 2](docs/evidencias/pruebas/vistas_web/profesor_editar_practica_01_01.png) ![Editar practica 3](docs/evidencias/pruebas/vistas_web/profesor_editar_practica_01_02.png) |
+| `WEB-12`. Confirmación y eliminación de práctica (`/practicas/{id}/eliminar`) | ![Eliminar practica 1](docs/evidencias/pruebas/vistas_web/profesor_eliminar_practica_01.png) ![Eliminar practica 2](docs/evidencias/pruebas/vistas_web/profesor_eliminar_practica_02.png) ![Eliminar practica 3](docs/evidencias/pruebas/vistas_web/profesor_eliminar_practica_03.png) |
+| `WEB-13`. Catálogo de empresas, registro nuevo y validación de RUT duplicado | ![Empresas](docs/evidencias/pruebas/vistas_web/profesor_empresas.png) ![Nueva empresa](docs/evidencias/pruebas/vistas_web/registrar_nueva_empresa.png) ![Empresa registrada](docs/evidencias/pruebas/vistas_web/nueva_empresa_registrada.png) ![RUT duplicado 1](docs/evidencias/pruebas/vistas_web/empresas_rut_duplicado.png) ![RUT duplicado 2](docs/evidencias/pruebas/vistas_web/empresas_rut_duplicado_01.png) |
+| `WEB-14`. Catálogo de jefes directos y registro nuevo | ![Jefes directos](docs/evidencias/pruebas/vistas_web/profesor_jefes_directos.png) ![Nuevo jefe](docs/evidencias/pruebas/vistas_web/creacion_jefe_directo.png) ![Jefe registrado](docs/evidencias/pruebas/vistas_web/creacion_jefe_directo_01.png) |
+| `WEB-15`. Bitácora de auditoría (`/auditoria`) y filtro por entidad e ID | ![Auditoria](docs/evidencias/pruebas/vistas_web/profesor_auditoria.png) ![Filtro auditoria](docs/evidencias/pruebas/vistas_web/profesor_filtrar_auditoria.png) ![Filtro auditoria 01](docs/evidencias/pruebas/vistas_web/profesor_filtrar_auditoria_01.png) |
+| `WEB-16`. Recurso inexistente (`404 Not Found`) | ![Vista 404](docs/evidencias/pruebas/vistas_web/vista_404.png) |

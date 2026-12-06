@@ -80,11 +80,18 @@ public class SecurityConfig {
                 .formLogin(form -> form
                         .loginPage("/login")
                         .defaultSuccessUrl("/practicas", true)
+                        .failureHandler((request, response, exception) -> {
+                            request.getSession().setAttribute("loginError", Boolean.TRUE);
+                            response.sendRedirect(request.getContextPath() + "/login");
+                        })
                         .permitAll()
                 )
                 .logout(logout -> logout
                         .logoutUrl("/logout")
-                        .logoutSuccessUrl("/login?logout")
+                        .logoutSuccessHandler((request, response, authentication) -> {
+                            request.getSession().setAttribute("logoutSuccess", Boolean.TRUE);
+                            response.sendRedirect(request.getContextPath() + "/login");
+                        })
                         .permitAll()
                 )
                 .exceptionHandling(ex -> ex.accessDeniedPage("/error/403"));

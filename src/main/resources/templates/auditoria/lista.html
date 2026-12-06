@@ -2,7 +2,7 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Auditoría en Tiempo Real')}"></head>
 <body>
-<header th:replace="~{fragments/layout :: cabecera}"></header>
+<header th:replace="~{fragments/layout :: cabecera('auditoria')}"></header>
 
 <main id="contenido" class="shell main">
     <div class="page-heading">
@@ -17,9 +17,9 @@
         <search>
             <form th:action="@{/auditoria}" method="get" class="filter-grid">
                 <div class="field">
-                    <label for="entidad">Entidad</label>
+                    <label for="entidad">Entidad o ID</label>
                     <input type="text" id="entidad" name="entidad" th:value="${filtroEntidad}"
-                           placeholder="Ej: PracticaProfesional">
+                           placeholder="Ej: PracticaProfesional o PracticaProfesional #1">
                 </div>
                 <div class="field">
                     <label for="accion">Acción</label>
@@ -29,7 +29,7 @@
                                 th:selected="${filtroAccion != null and filtroAccion == acc}"></option>
                     </select>
                 </div>
-                <div style="display: flex; gap: 0.65rem;">
+                <div class="filter-actions">
                     <button type="submit" class="button primary">Filtrar</button>
                     <a class="button secondary" th:href="@{/auditoria}">Limpiar</a>
                 </div>
@@ -43,7 +43,15 @@
             <span class="count" th:text="${#lists.size(eventos)} + ' eventos'">0 eventos</span>
         </div>
 
-        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tabla-auditoria-titulo">
+        <div class="empty" th:if="${#lists.isEmpty(eventos)}">
+            <p class="subtitle">No se encontraron eventos de auditoría con los criterios seleccionados.</p>
+            <div class="mt-sm">
+                <a class="button secondary" th:href="@{/auditoria}">Limpiar filtros</a>
+            </div>
+        </div>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tabla-auditoria-titulo"
+             th:unless="${#lists.isEmpty(eventos)}">
             <table>
                 <thead>
                 <tr>
@@ -57,9 +65,15 @@
                 </thead>
                 <tbody>
                 <tr th:each="ev : ${eventos}">
-                    <td data-label="Fecha / Hora" th:text="${ev.fechaHora}">Fecha</td>
-                    <td data-label="Acción"><strong th:text="${ev.accion}">CREAR</strong></td>
-                    <td data-label="Entidad / ID" th:text="${ev.entidad} + ' #' + ${ev.entidadId}">Entidad #1</td>
+                    <td data-label="Fecha / Hora" class="nowrap-cell"
+                        th:text="${#temporals.format(ev.fechaHora, 'yyyy-MM-dd HH:mm:ss')}">Fecha</td>
+                    <td data-label="Acción">
+                        <span class="badge"
+                              th:classappend="' badge-' + ${#strings.toLowerCase(ev.accion.name())}"
+                              th:text="${ev.accion}">CREAR</span>
+                    </td>
+                    <td data-label="Entidad / ID" class="nowrap-cell"
+                        th:text="${ev.entidad} + ' #' + ${ev.entidadId}">Entidad #1</td>
                     <td data-label="Responsable">
                         <span th:text="${ev.usuarioResponsable}">usuario</span>
                         <span class="cell-detail" th:text="${ev.rolResponsable}">ROL</span>
